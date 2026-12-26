@@ -1,0 +1,15 @@
+{
+  "name": "texture-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Texture Atlas 500 — a visual, instantly previewable index of website textures and digital aesthetics.",
+  "scripts": {
+    "build:data": "node scripts/enrich.mjs",
+    "build:thumbs": "node scripts/render-thumbs.mjs",
+    "build": "npm run build:data && npm run build:thumbs",
+    "serve": "python3 -m http.server 8765"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

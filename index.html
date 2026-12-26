@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture Atlas 500 — 可预览的全球网站纹理与视觉灵感图谱</title>
+<meta name="description" content="500 个网站与风格入口，77 种实时纹理配方。点击任意条目即可快速预览材质、色板、CSS 速写与视觉分析。">
+<meta name="theme-color" content="#090a0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Texture Atlas 500 — 看见每个网站的纹理">
+<meta property="og:description" content="500 个视觉参考条目，77 种实时纹理配方。点击即可速览材质效果、色板与 CSS。">
+<meta property="og:url" content="https://wulinjun007.github.io/texture-atlas/">
+<meta property="og:image" content="https://wulinjun007.github.io/texture-atlas/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Texture Atlas 500 — 看见每个网站的纹理">
+<meta name="twitter:description" content="500 个视觉参考条目，77 种实时纹理配方。点击即可速览材质效果、色板与 CSS。">
+<meta name="twitter:image" content="https://wulinjun007.github.io/texture-atlas/assets/og.jpg">
+<link rel="canonical" href="https://wulinjun007.github.io/texture-atlas/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#index">跳到视觉索引</a>
+
+<div class="shell">
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Texture Atlas 首页">
+      <span class="brand-mark">T<i>/</i>A</span>
+      <span class="brand-name">TEXTURE ATLAS</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#index">视觉索引</a>
+      <a href="#how">如何使用</a>
+      <a href="#about">收录说明</a>
+    </nav>
+    <div class="head-right">
+      <span class="head-status"><i></i> 500 SWATCHES</span>
+      <a class="head-github" href="https://github.com/wulinjun007/texture-atlas" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> A GLOBAL INDEX OF DIGITAL AESTHETICS</div>
+        <h1 id="heroTitle">Beyond the<br><em>background.</em></h1>
+        <p class="lede">从 Claude Marketplaces 的暗色目录感出发，把 500 个网站与风格入口变成<b>可以直接看见、即时预览的纹理切片</b>。不是漂亮截图收藏，而是一套可检索、可拆解、可复用的视觉参考地图。</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="heroExplore" type="button">探索 500 个纹理 <span>↓</span></button>
+          <button class="btn ghost" id="heroRandom" type="button">随机漫游 <span>⟳</span></button>
+        </div>
+        <dl class="stats">
+          <div><dt>500</dt><dd>REFERENCE ENTRIES<span>视觉参考条目</span></dd></div>
+          <div><dt>77</dt><dd>LIVE TEXTURE RECIPES<span>实时纹理配方</span></dd></div>
+          <div><dt>204</dt><dd>DIRECT WEBSITES<span>直达 204 · 检索 296</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage" aria-label="实时纹理样本">
+        <div class="stage-main" id="heroMain" role="button" tabindex="0" aria-label="打开当前实时纹理速览">
+          <canvas id="heroCanvas" width="960" height="600" aria-hidden="true"></canvas>
+          <div class="stage-top">
+            <span class="live"><i></i> LIVE SWATCH</span>
+            <span class="stage-ref" id="heroRef">TA-063</span>
+          </div>
+          <div class="stage-bottom">
+            <div>
+              <span class="stage-cat" id="heroCat">MATERIAL · 液态金属</span>
+              <h2 id="heroName">Liquid Chrome</h2>
+              <span class="stage-sub" id="heroSub">Scroll Shaders · 实时渲染</span>
+            </div>
+            <span class="round-btn" aria-hidden="true">↗</span>
+          </div>
+        </div>
+        <div class="stage-thumbs" id="heroThumbs" aria-label="切换主视觉纹理"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── MARQUEE ───────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ───────────── INDEX ───────────── -->
+    <section class="index" id="index" aria-labelledby="indexTitle">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><i></i> BROWSE THE ATLAS</div>
+          <h2 id="indexTitle">视觉参考库 <span>Visual Index</span></h2>
+        </div>
+        <div class="head-hint"><span class="hint-dot"></span> 点击任意卡片，打开实时纹理速览</div>
+      </div>
+
+      <div class="toolbar" id="toolbar" role="search">
+        <label class="search-wrap">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="搜索：grain / glass / 暗色 / 纸张 / 字体…" aria-label="搜索纹理条目">
+          <kbd>/</kbd>
+        </label>
+        <div class="segmented" id="kindSeg" role="group" aria-label="入口类型">
+          <button type="button" data-kind="" class="active">全部 <b>500</b></button>
+          <button type="button" data-kind="网站">直达网站 <b>204</b></button>
+          <button type="button" data-kind="检索入口">风格检索 <b>296</b></button>
+        </div>
+        <select id="category" class="select" aria-label="按分类筛选"><option value="">全部分类</option></select>
+        <select id="family" class="select" aria-label="按视觉族筛选"><option value="">全部视觉族</option></select>
+        <button class="btn ghost btn-compact" id="randomBtn" type="button" title="从当前筛选结果里随机打开一个">随机 <span>⟳</span></button>
+      </div>
+
+      <div class="quickbar">
+        <div class="chips" id="familyChips" role="group" aria-label="视觉族快捷筛选"></div>
+        <div class="result-meta"><b id="count">500</b><span id="countLabel"> 个条目</span><span class="dot">·</span><button type="button" id="clearFilters" hidden>清除筛选</button></div>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+
+      <div class="empty" id="empty" hidden>
+        <div class="empty-orb" aria-hidden="true"></div>
+        <h3>没有匹配的纹理</h3>
+        <p>试试其他关键词，或者清除当前筛选条件。</p>
+        <button class="btn primary" id="emptyReset" type="button">重置全部筛选</button>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="btn ghost load-more" id="loadMore" type="button" hidden>加载更多纹理 <span>↓</span></button>
+        <span class="load-hint" id="loadHint"></span>
+      </div>
+    </section>
+
+    <!-- ───────────── HOW ───────────── -->
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><i></i> HOW TO READ A SURFACE</div>
+          <h2 id="howTitle">三秒看懂一个纹理 <span>Look · Feel · Steal</span></h2>
+        </div>
+      </div>
+      <div class="how-grid">
+        <article class="step">
+          <span class="step-no">01 / LOOK</span>
+          <h3>先看切片</h3>
+          <p>每张卡片都是专属纹理缩略图：材质、印刷、光学、数字、排版、界面等 9 个视觉族、77 种配方，让 500 个条目一眼可辨。</p>
+          <span class="step-big" aria-hidden="true">◉</span>
+        </article>
+        <article class="step">
+          <span class="step-no">02 / FEEL</span>
+          <h3>打开实时速览</h3>
+          <p>点击卡片进入速览：Canvas 实时渲染的质感细节、视觉拆解关键词、五行色板，以及可直接带走的 CSS 速写。</p>
+          <span class="step-big" aria-hidden="true">✦</span>
+        </article>
+        <article class="step">
+          <span class="step-no">03 / USE</span>
+          <h3>带走或继续挖</h3>
+          <p>直达的 204 个网站可直接跳转；296 个风格检索入口帮你从大型作品平台继续发现单个作品，不把检索页伪装成网站。</p>
+          <span class="step-big" aria-hidden="true">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── ABOUT ───────────── -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="about-left">
+        <div class="eyebrow"><i></i> ABOUT THE INDEX</div>
+        <h2 id="aboutTitle">收录口径与<br><em>使用说明</em></h2>
+        <a class="btn ghost btn-compact" href="https://github.com/wulinjun007/texture-atlas" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 <span>↗</span></a>
+      </div>
+      <div class="about-note">
+        <p><strong>两种入口：</strong>① 可直接访问的设计画廊、素材库、工具与工作室网站（204 条）；② 针对具体纹理 / 风格的定向检索入口（296 条，卡片标注「风格检索」）。后者用于从大型作品平台继续发现单个作品，不伪装成独立网站。</p>
+        <p><strong>关于预览：</strong>所有纹理缩略图与实时动效均由本站程序化绘制，是对该条目「视觉气质」的解读与再创作，并非目标网站的截图；点击「访问网站 / 打开检索入口」查看原站真实设计。链接与描述为研究索引，访问状态、授权和商业使用条件请以原站为准。</p>
+        <p class="about-meta"><span>BUILT WITH</span> Canvas 2D · 零依赖 · 静态站点　<span>DEPLOYED ON</span> GitHub Pages</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>TEXTURE ATLAS / CURATED ENTRY INDEX</span>
+    <span class="foot-mid">RESEARCH · DECONSTRUCT · RECOMPOSE</span>
+    <span>500 ENTRIES · 77 RECIPES · 2026</span>
+  </footer>
+</div>
+
+<!-- ───────────── QUICK PREVIEW MODAL ───────────── -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="document">
+    <button class="modal-close" type="button" data-close aria-label="关闭速览">✕</button>
+
+    <div class="modal-visual">
+      <div class="mv-frame">
+        <canvas id="modalCanvas" aria-label="实时纹理预览"></canvas>
+        <div class="mv-top">
+          <span class="live"><i></i> LIVE TEXTURE</span>
+          <span id="mRef">TA-000</span>
+        </div>
+        <div class="mv-controls">
+          <button class="icon-btn" id="mPlay" type="button" aria-label="暂停动画" title="暂停 / 播放">Ⅱ</button>
+          <button class="icon-btn" id="mReseed" type="button" aria-label="重新编排纹理" title="换一组纹理构图">⟳</button>
+          <span class="mv-tip">实时 Canvas 渲染</span>
+        </div>
+      </div>
+      <button class="modal-nav prev" id="mPrev" type="button" aria-label="上一个条目">←</button>
+      <button class="modal-nav next" id="mNext" type="button" aria-label="下一个条目">→</button>
+    </div>
+
+    <div class="modal-info" id="modalInfo">
+      <div class="mi-head">
+        <span class="family-badge" id="mFamily">OPTICAL</span>
+        <span class="kind-badge" id="mKind">直达网站</span>
+      </div>
+      <h2 id="mTitle">—</h2>
+      <div class="mi-theme"><span id="mThemeEn">—</span><span class="slash">/</span><span id="mThemeLabel">—</span></div>
+      <p class="mi-desc" id="mDesc"></p>
+
+      <div class="mi-block">
+        <div class="mi-label">视觉配方<span>VISUAL RECIPE</span></div>
+        <p class="mi-note" id="mNote"></p>
+        <div class="tag-row" id="mTags"></div>
+      </div>
+
+      <div class="mi-block">
+        <div class="mi-label">色板<span>PALETTE</span><button class="text-btn" id="copyPalette" type="button">复制色值</button></div>
+        <div class="swatch-row" id="mSwatches"></div>
+      </div>
+
+      <div class="mi-block">
+        <div class="mi-label">CSS 速写<span>TEXTURE RECIPE</span><button class="text-btn" id="copyCss" type="button">复制 CSS</button></div>
+        <pre class="css-box"><code id="mCss"></code></pre>
+      </div>
+
+      <div class="mi-actions">
+        <a class="btn primary" id="mVisit" href="#" target="_blank" rel="noopener noreferrer">访问网站 <span>↗</span></a>
+        <button class="btn ghost" id="mCopyLink" type="button">复制链接</button>
+      </div>
+
+      <div class="mi-foot">
+        <span id="mIndex">000 / 500</span>
+        <span class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> 切换 <kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">Texture Atlas 需要启用 JavaScript 才能渲染实时纹理与筛选功能。</div>
+</noscript>
+
+<script src="assets/themes.js"></script>
+<script src="assets/texture-engine.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
